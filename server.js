@@ -48,12 +48,15 @@ const GENDERS = ['mies', 'nainen', 'muu'];
 const INTERESTED = ['miehet', 'naiset', 'kaikki'];
 const LOOKING = ['ystavia', 'treffit', 'suhde', 'seuraa'];
 
-function createApp({ db = openDb(), googleClientId = process.env.GOOGLE_CLIENT_ID || '', uploadDir = path.join(__dirname, 'uploads'), seed = process.env.SEED_DEMO !== 'false', demoReplyMs = 2500 } = {}) {
+function createApp({ db = openDb(), googleClientId = process.env.GOOGLE_CLIENT_ID || '', uploadDir = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'), seed = process.env.SEED_DEMO !== 'false', demoReplyMs = 2500 } = {}) {
   if (seed) seedDemo(db);
   fs.mkdirSync(uploadDir, { recursive: true });
   const googleClient = googleClientId ? new OAuth2Client(googleClientId) : null;
   const app = express();
   app.disable('x-powered-by');
+  // Pilvipalveluissa (Render tms.) pyynnöt tulevat välityspalvelimen kautta: luotetaan sen X-Forwarded-For-otsakkeeseen,
+  // jotta kirjautumisrajoitin näkee käyttäjän oikean IP-osoitteen.
+  if (process.env.TRUST_PROXY !== 'false' && process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.use(express.json({ limit: '100kb' }));
   app.use((req, res, next) => {
     res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY' });
@@ -118,6 +121,7 @@ function createApp({ db = openDb(), googleClientId = process.env.GOOGLE_CLIENT_I
   }
 
   // ---------- julkiset ----------
+  app.get('/healthz', (req, res) => res.json({ ok: true }));
   app.get('/api/config', (req, res) => res.json({ googleClientId }));
 
   app.get('/avatar/:id.svg', (req, res) => {

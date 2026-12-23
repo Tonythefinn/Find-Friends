@@ -1,8 +1,10 @@
 // Tietokanta: Noden sisäänrakennettu SQLite (node:sqlite), ei natiiveja riippuvuuksia.
 const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
+const fs = require('node:fs');
 
 function openDb(file = process.env.DB_FILE || path.join(__dirname, 'kohtaamo.db')) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec(`
     PRAGMA journal_mode = WAL;

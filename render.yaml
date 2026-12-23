@@ -1,0 +1,30 @@
+# Render Blueprint – julkaisu: https://render.com/deploy?repo=https://github.com/Tonythefinn/find-friends
+services:
+  - type: web
+    name: kohtaamo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.13.1"
+      - key: SEED_DEMO
+        value: "true"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+    # Pysyvä tallennus (vaatii maksullisen Starter-paketin):
+    # poista kommentit alta ja vaihda yltä plan: starter.
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # ja lisää envVarsiin:
+    #   - key: DB_FILE
+    #     value: /var/data/kohtaamo.db
+    #   - key: UPLOAD_DIR
+    #     value: /var/data/uploads

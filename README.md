@@ -31,6 +31,22 @@ Testit (7 kpl):
 npm test
 ```
 
+## Julkaisu verkkoon (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Tonythefinn/find-friends)
+
+1. Paina yllä olevaa nappia ja kirjaudu Renderiin GitHub-tunnuksillasi (ilmainen).
+2. Render lukee asetukset tiedostosta `render.yaml`. Kun se kysyy `GOOGLE_CLIENT_ID`-arvoa, jätä kenttä tyhjäksi, jos Google-kirjautumista ei vielä tarvita.
+3. Paina **Apply**. Muutaman minuutin päästä sovellus on osoitteessa tyyliin `https://kohtaamo-xxxx.onrender.com`.
+4. Jatkossa jokainen GitHubiin tallennettu muutos julkaistaan automaattisesti.
+
+**Ilmaisen paketin rajoitukset:**
+- Sovellus menee lepoon 15 minuutin käyttämättömyyden jälkeen, jolloin ensimmäinen avaus kestää noin minuutin.
+- Ilmaisessa paketissa ei ole pysyvää levyä. **Käyttäjät, viestit ja kuvat häviävät aina, kun palvelin käynnistyy uudelleen tai julkaistaan uusi versio.** Paketti sopii siis kokeiluun ja esittelyyn.
+- Pysyvä tallennus: vaihda Renderissä paketiksi Starter (noin 7 $/kk) ja ota `render.yaml`-tiedostosta käyttöön `disk`-osio sekä muuttujat `DB_FILE` ja `UPLOAD_DIR` (ohjeet ovat tiedoston kommenteissa).
+
+**Google-kirjautuminen julkaistussa versiossa:** lisää Google Cloud Consolessa Render-osoitteesi kohtaan *Authorized JavaScript origins* ja aseta `GOOGLE_CLIENT_ID` Renderin *Environment*-asetuksiin.
+
 ## Google-kirjautumisen käyttöönotto
 
 1. Avaa [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → *Create credentials* → *OAuth client ID* → *Web application*.
@@ -51,7 +67,8 @@ Kirjautumissivulle ilmestyy silloin "Jatka Googlella" -painike. Palvelin tarkist
 | `GOOGLE_CLIENT_ID` | – | Google OAuth -client ID |
 | `DB_FILE` | `./kohtaamo.db` | SQLite-tiedosto |
 | `SEED_DEMO` | `true` | `false` = ei demokäyttäjiä |
-| `NODE_ENV` | – | `production` = eväste vain HTTPS:n yli |
+| `UPLOAD_DIR` | `./uploads` | Ladattujen kuvien kansio |
+| `NODE_ENV` | – | `production` = eväste vain HTTPS:n yli, luotetaan välityspalvelimeen |
 
 ## Rakenne
 
