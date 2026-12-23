@@ -1,0 +1,21 @@
+{
+  "name": "kohtaamo",
+  "version": "1.0.0",
+  "description": "Kohtaamo – sovellus joka tuo ihmisiä yhteen (swipe, lähellä olevat, matchit, chat)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "google-auth-library": "^11.4.1",
+    "multer": "^2.5.0"
+  }
+}
